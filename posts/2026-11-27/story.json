@@ -1,0 +1,12 @@
+{
+ "format": "story",
+ "prefix": "story",
+ "slides": [
+  {
+   "type": "cta",
+   "title": "On cherche\ndes [[testeurs.]]",
+   "text": "Sportifs HYROX et CrossFit : produits frais déjà pesés au gramme, calculés pour tes besoins. Commente TESTEUR sous notre dernier post.",
+   "button": "Voir le post"
+  }
+ ]
+}

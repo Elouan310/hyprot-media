@@ -1,0 +1,41 @@
+{
+ "format": "post",
+ "prefix": "testeurs",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "On cherche\ndes [[testeurs.]]",
+   "subtitle": "Tu fais de l'HYROX ou du CrossFit ? Lis jusqu'au bout."
+  },
+  {
+   "type": "slide",
+   "num": "01",
+   "title": "Tu t'entraînes comme un pro.",
+   "text": "Et tu manges comme un amateur ? Peser, calculer, recommencer. Chaque semaine."
+  },
+  {
+   "type": "slide",
+   "num": "02",
+   "title": "[[Zéro]] balance.\n[[Zéro]] calcul.",
+   "text": "Tes produits frais arrivent déjà pesés au gramme. Calculés pour tes besoins."
+  },
+  {
+   "type": "slide",
+   "num": "03",
+   "title": "Tu cuisines.\nC'est tout.",
+   "text": "Exemple : poulet 135 g, riz basmati cru 115 g, brocolis 200 g, huile 10 g. 700 kcal, 45 g de protéines."
+  },
+  {
+   "type": "slide",
+   "num": "04",
+   "title": "On veut ton avis.\n[[Sans filtre.]]",
+   "text": "Tu testes la box. Tu nous dis ce qui marche et ce qui ne marche pas."
+  },
+  {
+   "type": "cta",
+   "title": "Tu veux\n[[tester ?]]",
+   "text": "Commente TESTEUR sous ce post. On t'écrit en message privé.",
+   "button": "Commente TESTEUR"
+  }
+ ]
+}
