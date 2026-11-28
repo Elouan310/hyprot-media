@@ -31,6 +31,7 @@ VERT = "#B8FF00"
 ROUGE = "#FF3B30"
 
 M = 72  # marge
+PONCT = re.compile(r"^[?!:;»%]+$")  # ponctuation isolée par une espace (typographie française)
 
 
 def font(path, size):
@@ -68,12 +69,42 @@ def wrap_title(draw, text, f, max_w):
             continue
         trial = sum(draw.textlength(x, font=f) for x, _ in cur) + space * len(cur) + draw.textlength(w, font=f)
         if cur and trial > max_w:
+            # « ? », « ! », « : »… ne commencent jamais une ligne : le mot d'avant descend avec.
+            carry = [cur.pop()] if PONCT.match(w) and len(cur) > 1 else []
             lines.append(cur)
-            cur = []
+            cur = carry
         cur.append((w, c))
     if cur:
         lines.append(cur)
     return lines
+
+
+def line_extent(f, line):
+    """Haut et bas réels des glyphes d'une ligne (accents, cédilles compris)."""
+    if not line:
+        return None
+    boxes = [f.getbbox(w) for w, _ in line]
+    return min(b[1] for b in boxes), max(b[3] for b in boxes)
+
+
+def title_layout(draw, text, f, size, max_w):
+    """Position verticale de chaque ligne du titre.
+
+    Interlignage serré (0,98) par défaut ; si une majuscule accentuée (É, È, À…)
+    ou une cédille risque de toucher la ligne voisine, on ajoute juste l'espace
+    nécessaire pour garder un écart minimal entre les deux lignes.
+    """
+    lines = wrap_title(draw, text, f, max_w)
+    base = int(size * 0.98)
+    gap = int(size * 0.10)
+    ys = [0]
+    for prev, cur in zip(lines, lines[1:]):
+        step = base
+        e_prev, e_cur = line_extent(f, prev), line_extent(f, cur)
+        if e_prev and e_cur:
+            step = max(base, e_prev[1] - e_cur[0] + gap)
+        ys.append(ys[-1] + step)
+    return lines, ys, ys[-1] + base
 
 
 def draw_title(draw, text, top, max_w, size, max_h, align="left", W=1080):
@@ -81,21 +112,18 @@ def draw_title(draw, text, top, max_w, size, max_h, align="left", W=1080):
     text = text.upper()
     while size > 40:
         f = font(ANTON, size)
-        lines = wrap_title(draw, text, f, max_w)
-        lh = int(size * 0.98)
-        if len(lines) * lh <= max_h:
+        lines, ys, height = title_layout(draw, text, f, size, max_w)
+        if height <= max_h:
             break
         size -= 6
     space = draw.textlength(" ", font=f)
-    y = top
-    for line in lines:
+    for line, dy in zip(lines, ys):
         lw = sum(draw.textlength(w, font=f) for w, _ in line) + space * (len(line) - 1)
         x = M if align == "left" else (W - lw) / 2
         for w, c in line:
-            draw.text((x, y), w, font=f, fill=c)
+            draw.text((x, top + dy), w, font=f, fill=c)
             x += draw.textlength(w, font=f) + space
-        y += lh
-    return y
+    return top + height
 
 
 def wrap_text(draw, text, f, max_w):
