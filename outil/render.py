@@ -32,6 +32,12 @@ ROUGE = "#FF3B30"
 
 M = 72  # marge
 PONCT = re.compile(r"^[?!:;»%]+$")  # ponctuation isolée par une espace (typographie française)
+UNITE = re.compile(r"^(g|kg|mg|kcal|kJ|min)[.,;:]?$")  # unité qui ne quitte jamais son nombre
+
+
+def colle(w):
+    """Vrai si le mot ne doit jamais commencer une ligne (« ? », « : », « g », « kcal »…)."""
+    return bool(PONCT.match(w) or UNITE.match(w))
 
 
 def font(path, size):
@@ -70,7 +76,7 @@ def wrap_title(draw, text, f, max_w):
         trial = sum(draw.textlength(x, font=f) for x, _ in cur) + space * len(cur) + draw.textlength(w, font=f)
         if cur and trial > max_w:
             # « ? », « ! », « : »… ne commencent jamais une ligne : le mot d'avant descend avec.
-            carry = [cur.pop()] if PONCT.match(w) and len(cur) > 1 else []
+            carry = [cur.pop()] if colle(w) and len(cur) > 1 else []
             lines.append(cur)
             cur = carry
         cur.append((w, c))
@@ -127,17 +133,20 @@ def draw_title(draw, text, top, max_w, size, max_h, align="left", W=1080):
 
 
 def wrap_text(draw, text, f, max_w):
+    """Texte courant. Comme pour les titres, « ? », « ! », « : » et les unités
+    (g, kcal…) ne commencent jamais une ligne : le mot d'avant descend avec."""
     lines = []
     for para in text.split("\n"):
-        cur = ""
+        cur = []
         for w in para.split(" "):
-            t = (cur + " " + w).strip()
-            if cur and draw.textlength(t, font=f) > max_w:
-                lines.append(cur)
-                cur = w
-            else:
-                cur = t
-        lines.append(cur)
+            if not w:
+                continue
+            if cur and draw.textlength(" ".join(cur + [w]), font=f) > max_w:
+                carry = [cur.pop()] if colle(w) and len(cur) > 1 else []
+                lines.append(" ".join(cur))
+                cur = carry
+            cur.append(w)
+        lines.append(" ".join(cur))
     return lines
 
 

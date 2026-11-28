@@ -1,0 +1,47 @@
+{
+ "format": "post",
+ "prefix": "temps",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Ton temps vaut plus\nque ta [[balance.]]",
+   "subtitle": "Tu fais combien de pesées par semaine ? Compte avec nous."
+  },
+  {
+   "type": "slide",
+   "num": "01",
+   "title": "Peser. Noter.\n[[Recommencer.]]",
+   "text": "3 repas par jour. 4 ingrédients par repas. 12 pesées par jour. 84 par semaine."
+  },
+  {
+   "type": "slide",
+   "num": "02",
+   "title": "Cru ou [[cuit ?]]",
+   "text": "115 g de riz basmati cru : 404 kcal. 115 g de riz basmati cuit : 170 kcal. Même chiffre sur la balance. Pas le même repas."
+  },
+  {
+   "type": "slide",
+   "num": "03",
+   "title": "[[Tout]] est\ndéjà pesé.",
+   "text": "Tes produits frais arrivent pesés au gramme. Calculés pour tes besoins. Tu ouvres. Tu cuisines."
+  },
+  {
+   "type": "slide",
+   "num": "04",
+   "title": "Tu gardes\nla [[cuisine.]]",
+   "text": "Pas de plats tout faits. Tu cuisines tes produits frais, à ta façon. Le calcul, on le fait pour toi."
+  },
+  {
+   "type": "slide",
+   "num": "05",
+   "title": "Ton samedi,\nc'est pour\n[[t'entraîner.]]",
+   "text": "Pas pour peser du riz. Le temps gagné, mets-le dans ta séance. Ou ailleurs."
+  },
+  {
+   "type": "cta",
+   "title": "Deviens\n[[testeur.]]",
+   "text": "On cherche des sportifs HYROX et CrossFit pour tester la box et nous dire ce qu'ils en pensent. Commente TESTEUR. On t'écrit en message privé.",
+   "button": "Commente TESTEUR"
+  }
+ ]
+}
