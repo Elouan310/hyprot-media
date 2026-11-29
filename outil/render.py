@@ -6,6 +6,11 @@ Types de slide :
   cover : title, subtitle
   slide : num, title, text
   cta   : title, text, button
+  photo : "photo" (chemin relatif au fichier spec ; JPG, PNG ou HEIC), "title" et "text" facultatifs,
+          "cadrage" : "haut" | "centre" (défaut) | "bas" (partie de la photo gardée),
+          "position" : "bas" (défaut) | "haut" (place du texte).
+          La photo remplit tout le visuel ; un voile noir garde le texte lisible.
+          Les données EXIF (dont la position GPS) ne sont pas recopiées dans le JPG final.
 Dans title, entourer un mot de [[ ]] pour le passer en vert fluo, de {{ }} pour le rouge.
 """
 import json
@@ -13,7 +18,13 @@ import os
 import re
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+try:  # photos d'iPhone (.heic) : pip install --break-system-packages pillow-heif
+    import pillow_heif
+    pillow_heif.register_heif_opener()
+except ImportError:
+    pass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, "polices")
@@ -217,17 +228,63 @@ def content(d, s, top, W, H, idx):
             y = draw_text(d, s["text"], y + 60, max_w - 40, 46, GRIS, INTER6)
         if s.get("button"):
             y = button(d, s["button"], y + 70, W)
+    elif kind == "photo":
+        if s.get("title"):
+            y = draw_title(d, s["title"], y, max_w, 150, 520 if big else 400)
+        if s.get("text"):
+            y = draw_text(d, s["text"], y + 40, max_w - 20, 44, BLANC, INTER6)
     return y
 
 
-def render_slide(s, idx, total, W, H):
+def photo_fond(path, W, H, cadrage="centre"):
+    """Ouvre la photo (sens EXIF corrigé) et la recadre pour remplir W×H."""
+    img = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    k = max(W / img.width, H / img.height)
+    img = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
+    x = (img.width - W) // 2
+    y = {"haut": 0, "bas": img.height - H}.get(cadrage, (img.height - H) // 2)
+    return img.crop((x, y, x + W, y + H))
+
+
+def voile(img, y0, y1, a, fondu=260):
+    """Pose un voile noir d'opacité a (sur 255) entre y0 et y1, qui s'efface
+    progressivement sur `fondu` pixels au-dessus et au-dessous."""
+    W, H = img.size
+    masque = Image.new("L", (W, H), 0)
+    dm = ImageDraw.Draw(masque)
+    dm.rectangle([0, max(0, y0), W, min(H, y1)], fill=a)
+    for i in range(1, fondu + 1):
+        v = round(a * (1 - i / fondu) ** 1.6)
+        if y0 - i >= 0:
+            dm.line([(0, y0 - i), (W, y0 - i)], fill=v)
+        if y1 + i < H:
+            dm.line([(0, y1 + i), (W, y1 + i)], fill=v)
+    return Image.composite(Image.new("RGB", (W, H), NOIR), img, masque)
+
+
+def render_slide(s, idx, total, W, H, base="."):
+    zone_top, zone_bottom = 170, H - 150
+    scratch = ImageDraw.Draw(Image.new("RGB", (W, H)))
+    if s.get("type") == "photo":
+        img = photo_fond(os.path.join(base, s["photo"]), W, H, s.get("cadrage", "centre"))
+        img = voile(img, 0, 150, 190, 180)  # en-tête lisible
+        if total > 1:
+            img = voile(img, H - 120, H, 200, 140)  # pied lisible
+        h = content(scratch, s, 0, W, H, idx) if (s.get("title") or s.get("text")) else 0
+        top = zone_top + 10 if s.get("position") == "haut" else zone_bottom - h - 10
+        if h:
+            img = voile(img, int(top - 40), int(top + h + 40), 205, 300)
+        d = ImageDraw.Draw(img)
+        header(d, W, idx, total)
+        if h:
+            content(d, s, top, W, H, idx)
+        footer(d, W, H, idx, total)
+        return img
     img = Image.new("RGB", (W, H), NOIR)
     d = ImageDraw.Draw(img)
     header(d, W, idx, total)
     # mesure à blanc puis centrage vertical entre l'en-tête et le pied
-    scratch = ImageDraw.Draw(Image.new("RGB", (W, H)))
     h = content(scratch, s, 0, W, H, idx)
-    zone_top, zone_bottom = 170, H - 150
     top = max(zone_top, zone_top + (zone_bottom - zone_top - h) / 2 - 20)
     content(d, s, top, W, H, idx)
     if s.get("ai_note"):
@@ -239,13 +296,14 @@ def render_slide(s, idx, total, W, H):
 
 def main():
     spec = json.load(open(sys.argv[1], encoding="utf-8"))
+    base = os.path.dirname(os.path.abspath(sys.argv[1]))
     out = sys.argv[2]
     os.makedirs(out, exist_ok=True)
     W, H = (1080, 1920) if spec.get("format") == "story" else (1080, 1350)
     slides = spec["slides"]
     paths = []
     for i, s in enumerate(slides, 1):
-        img = render_slide(s, i, len(slides), W, H)
+        img = render_slide(s, i, len(slides), W, H, base)
         p = os.path.join(out, f"{spec.get('prefix', 'slide')}-{i:02d}.jpg")
         img.save(p, "JPEG", quality=92, optimize=True)
         paths.append(p)
