@@ -1,0 +1,47 @@
+{
+ "format": "post",
+ "prefix": "hyrox",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "8 km.\n8 stations.\nEt tes [[repas ?]]",
+   "subtitle": "On cherche des testeurs HYROX. Lis jusqu'au bout."
+  },
+  {
+   "type": "slide",
+   "num": "01",
+   "title": "Ta prépa est\n[[millimétrée.]]",
+   "text": "Fractionné. Stations. Sorties longues. Chaque séance est planifiée. Sauf ce qu'il y a dans ton assiette."
+  },
+  {
+   "type": "slide",
+   "num": "02",
+   "title": "Tes repas ?\n{{Au pif.}}",
+   "text": "Boulot. Séances. Déplacements. Peser et calculer passe en dernier. Chaque semaine."
+  },
+  {
+   "type": "slide",
+   "num": "03",
+   "title": "Mange comme\ntu [[t'entraînes.]]",
+   "text": "Exemple de dîner, poids crus : saumon 130 g, patate douce 300 g, haricots verts 150 g. 542 kcal. 34 g de protéines. Pesé au gramme."
+  },
+  {
+   "type": "slide",
+   "num": "04",
+   "title": "Qui on\n[[cherche ?]]",
+   "text": "Tu prépares une course HYROX. Ou tu t'y mets. Tu t'entraînes dur et ta semaine est pleine."
+  },
+  {
+   "type": "slide",
+   "num": "05",
+   "title": "Ce qu'on\nattend de [[toi.]]",
+   "text": "Tu testes la box. Tu cuisines tes produits frais, calculés pour tes besoins. Tu nous dis ce qui marche. Et ce qui ne marche pas."
+  },
+  {
+   "type": "cta",
+   "title": "Tu prépares\nune [[HYROX ?]]",
+   "text": "Commente TESTEUR sous ce post. On t'écrit en message privé.",
+   "button": "Commente TESTEUR"
+  }
+ ]
+}

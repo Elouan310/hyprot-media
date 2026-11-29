@@ -1,0 +1,12 @@
+{
+ "format": "story",
+ "prefix": "story",
+ "slides": [
+  {
+   "type": "cta",
+   "title": "Tu prépares\nune [[HYROX ?]]",
+   "text": "On cherche des testeurs. Tes produits frais arrivent déjà pesés au gramme, calculés pour tes besoins. Commente TESTEUR sous notre dernier post.",
+   "button": "Voir le post"
+  }
+ ]
+}
