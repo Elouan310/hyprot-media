@@ -51,6 +51,18 @@ def colle(w):
     return bool(PONCT.match(w) or UNITE.match(w))
 
 
+def report(cur, w, mot):
+    """Mots à faire descendre avec w quand w ne peut pas commencer une ligne.
+    Remonte toute la chaîne collée : dans « 40 g ? », « g » et « 40 » descendent avec « ? »."""
+    carry = []
+    if colle(w):
+        while len(cur) > 1:
+            carry.insert(0, cur.pop())
+            if not colle(mot(carry[0])):
+                break
+    return carry
+
+
 def font(path, size):
     return ImageFont.truetype(path, size)
 
@@ -87,7 +99,7 @@ def wrap_title(draw, text, f, max_w):
         trial = sum(draw.textlength(x, font=f) for x, _ in cur) + space * len(cur) + draw.textlength(w, font=f)
         if cur and trial > max_w:
             # « ? », « ! », « : »… ne commencent jamais une ligne : le mot d'avant descend avec.
-            carry = [cur.pop()] if colle(w) and len(cur) > 1 else []
+            carry = report(cur, w, lambda t: t[0])
             lines.append(cur)
             cur = carry
         cur.append((w, c))
@@ -153,7 +165,7 @@ def wrap_text(draw, text, f, max_w):
             if not w:
                 continue
             if cur and draw.textlength(" ".join(cur + [w]), font=f) > max_w:
-                carry = [cur.pop()] if colle(w) and len(cur) > 1 else []
+                carry = report(cur, w, lambda t: t)
                 lines.append(" ".join(cur))
                 cur = carry
             cur.append(w)

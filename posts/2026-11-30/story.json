@@ -1,0 +1,12 @@
+{
+ "format": "story",
+ "prefix": "story",
+ "slides": [
+  {
+   "type": "cta",
+   "title": "Ton filet\nd'huile.\n[[Combien ?]]",
+   "text": "15 g d'huile d'olive en plus dans ta poêle : combien de kcal ? Réponds au quiz. La réponse est dans notre dernier post.",
+   "button": "Voir le post"
+  }
+ ]
+}

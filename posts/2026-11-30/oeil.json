@@ -1,0 +1,47 @@
+{
+ "format": "post",
+ "prefix": "oeil",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "À l'œil,\ntu te [[trompes.]]",
+   "subtitle": "Ta prépa HYROX se joue à la seconde. Tes repas, au gramme près. La preuve en 3 aliments."
+  },
+  {
+   "type": "slide",
+   "num": "01",
+   "title": "L'huile.\n[[Le filet.]]",
+   "text": "10 g d'huile d'olive : 90 kcal. 25 g : 225 kcal. Dans la poêle, 15 g ne se voient pas. Ils font 135 kcal."
+  },
+  {
+   "type": "slide",
+   "num": "02",
+   "title": "Les pâtes.\n[[Au jugé.]]",
+   "text": "100 g de pâtes crues : 364 kcal. 150 g : 546 kcal. Tu verses dans l'eau sans peser ? Tu ne sais pas où tu es."
+  },
+  {
+   "type": "slide",
+   "num": "03",
+   "title": "Les amandes.\n[[La poignée.]]",
+   "text": "20 g d'amandes : 123 kcal. 40 g : 246 kcal. Ta poignée pèse 20 g ou 40 g ? À l'œil, impossible à dire."
+  },
+  {
+   "type": "slide",
+   "num": "04",
+   "title": "+440 kcal.\n[[Sans rien voir.]]",
+   "text": "15 g d'huile, 50 g de pâtes et 20 g d'amandes en plus. 577 kcal pesés. 1 017 kcal à l'œil. Sur une seule journée."
+  },
+  {
+   "type": "slide",
+   "num": "05",
+   "title": "Zéro balance.\nZéro [[calcul.]]",
+   "text": "Ta prépa HYROX se compte en secondes. Tes repas, en grammes. Tes produits frais arrivent déjà pesés au gramme, calculés pour tes besoins. Tu cuisines."
+  },
+  {
+   "type": "cta",
+   "title": "On cherche des\n[[testeurs HYROX.]]",
+   "text": "Tu prépares une HYROX ? Teste la box et dis-nous ce que tu en penses. Commente TESTEUR. On t'écrit en message privé.",
+   "button": "Commente TESTEUR"
+  }
+ ]
+}
