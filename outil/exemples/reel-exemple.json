@@ -1,0 +1,13 @@
+{
+ "format": "reel",
+ "prefix": "reel-exemple",
+ "audio": null,
+ "slides": [
+  {"type": "cover", "title": "Tu prépares\nune HYROX ?\n[[Fais le test.]]", "subtitle": "4 cases. Si tu les coches toutes, lis la suite.", "duree": 2.8},
+  {"type": "slide", "num": "01", "title": "Ta prépa HYROX\npasse [[avant tout.]]", "duree": 2.2},
+  {"type": "slide", "num": "02", "title": "Tu cuisines\n[[toi-même.]]", "duree": 2.2},
+  {"type": "slide", "num": "03", "title": "Peser,\ntu en as [[marre.]]", "duree": 2.2},
+  {"type": "slide", "num": "04", "title": "Tu dis\nce qui [[coince.]]", "duree": 2.2},
+  {"type": "cta", "title": "4 sur 4 ?\n[[Commente TESTEUR.]]", "text": "On cherche des testeurs HYROX. On t'écrit en message privé.", "duree": 3.5}
+ ]
+}

@@ -183,14 +183,14 @@ def draw_text(draw, text, top, max_w, size, color=BLANC, path=INTER4, align="lef
     return y
 
 
-def header(draw, W, idx, total):
+def header(draw, W, idx, total, dy=0):
     f = font(ANTON, 46)
-    draw.text((M, 58), "HY", font=f, fill=BLANC)
-    draw.text((M + draw.textlength("HY", font=f), 58), "PROT", font=f, fill=VERT)
+    draw.text((M, 58 + dy), "HY", font=f, fill=BLANC)
+    draw.text((M + draw.textlength("HY", font=f), 58 + dy), "PROT", font=f, fill=VERT)
     f2 = font(INTER6, 24)
     t = "FORMULE HYROX"
-    draw.text((W - M - draw.textlength(t, font=f2), 72), t, font=f2, fill=GRIS)
-    draw.rectangle([M, 136, W - M, 137], fill=FILET)
+    draw.text((W - M - draw.textlength(t, font=f2), 72 + dy), t, font=f2, fill=GRIS)
+    draw.rectangle([M, 136 + dy, W - M, 137 + dy], fill=FILET)
 
 
 def footer(draw, W, H, idx, total):
@@ -218,10 +218,10 @@ def button(draw, text, top, W, align="left"):
     return top + h
 
 
-def content(d, s, top, W, H, idx):
+def content(d, s, top, W, H, idx, max_w=None):
     """Dessine le bloc central à partir de `top` ; renvoie le bas du bloc."""
     kind = s.get("type", "slide")
-    max_w = W - 2 * M
+    max_w = max_w or W - 2 * M
     big = H > 1500
     y = top
     if kind == "cover":
@@ -274,31 +274,37 @@ def voile(img, y0, y1, a, fondu=260):
     return Image.composite(Image.new("RGB", (W, H), NOIR), img, masque)
 
 
-def render_slide(s, idx, total, W, H, base="."):
-    zone_top, zone_bottom = 170, H - 150
+def render_slide(s, idx, total, W, H, base=".", reel=False):
+    """reel=True (vidéo 9:16) : en-tête descendu, pas de pied, et texte gardé hors
+    des zones couvertes par l'interface Instagram (haut, bas et icônes à droite)."""
+    zone_top, zone_bottom = (300, H - 520) if reel else (170, H - 150)
+    dy = 110 if reel else 0
+    max_w = W - 2 * M - (70 if reel else 0)
+    if reel:
+        total = 1  # pas de numéro ni de barre de progression dans une vidéo
     scratch = ImageDraw.Draw(Image.new("RGB", (W, H)))
     if s.get("type") == "photo":
         img = photo_fond(os.path.join(base, s["photo"]), W, H, s.get("cadrage", "centre"))
-        img = voile(img, 0, 150, 190, 180)  # en-tête lisible
+        img = voile(img, 0, 150 + dy, 190, 180)  # en-tête lisible
         if total > 1:
             img = voile(img, H - 120, H, 200, 140)  # pied lisible
-        h = content(scratch, s, 0, W, H, idx) if (s.get("title") or s.get("text")) else 0
+        h = content(scratch, s, 0, W, H, idx, max_w) if (s.get("title") or s.get("text")) else 0
         top = zone_top + 10 if s.get("position") == "haut" else zone_bottom - h - 10
         if h:
             img = voile(img, int(top - 40), int(top + h + 40), 205, 300)
         d = ImageDraw.Draw(img)
-        header(d, W, idx, total)
+        header(d, W, idx, total, dy)
         if h:
-            content(d, s, top, W, H, idx)
+            content(d, s, top, W, H, idx, max_w)
         footer(d, W, H, idx, total)
         return img
     img = Image.new("RGB", (W, H), NOIR)
     d = ImageDraw.Draw(img)
-    header(d, W, idx, total)
+    header(d, W, idx, total, dy)
     # mesure à blanc puis centrage vertical entre l'en-tête et le pied
-    h = content(scratch, s, 0, W, H, idx)
+    h = content(scratch, s, 0, W, H, idx, max_w)
     top = max(zone_top, zone_top + (zone_bottom - zone_top - h) / 2 - 20)
-    content(d, s, top, W, H, idx)
+    content(d, s, top, W, H, idx, max_w)
     if s.get("ai_note"):
         f = font(INTER4, 20)
         d.text((M, H - 40), "Image générée par IA", font=f, fill=GRIS)
