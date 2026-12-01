@@ -1,0 +1,12 @@
+{
+ "format": "story",
+ "prefix": "story",
+ "slides": [
+  {
+   "type": "cta",
+   "title": "Tu prépares\nune HYROX ?\n[[4 cases.]]",
+   "text": "Ta prépa passe avant tout. Tu cuisines toi-même. Peser, tu en as marre. Tu dis ce qui coince. 4 sur 4 ? Va voir le post.",
+   "button": "Voir le post"
+  }
+ ]
+}
