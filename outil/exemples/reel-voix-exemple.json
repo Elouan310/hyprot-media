@@ -1,0 +1,13 @@
+{
+ "format": "reel",
+ "prefix": "reel",
+ "musique": "auto",
+ "graine": 1,
+ "voix_vitesse": 0.9,
+ "slides": [
+  {"type": "cover", "title": "Tu prépares\nune HYROX ?\n[[Fais le test.]]", "voix": "Tu prépares une HYROX ? Fais le test. Quatre cases."},
+  {"type": "slide", "num": "01", "title": "Ta prépa HYROX\npasse [[avant tout.]]", "voix": "Un. Ta prépa passe avant tout."},
+  {"type": "slide", "num": "02", "title": "Tu cuisines\n[[toi-même.]]", "voix": "Deux. Tu cuisines toi-même. Tes produits arrivent déjà pesés au gramme."},
+  {"type": "cta", "title": "4 sur 4 ?\n[[Commente TESTEUR.]]", "voix": "Quatre sur quatre ? Commente TESTEUR."}
+ ]
+}
