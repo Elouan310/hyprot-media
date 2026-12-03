@@ -24,7 +24,8 @@ VOIX OFF (consignes de GLENAT Elouan du 03/12) : voix d'homme grave, avec du ryt
 (légende, visuels, voix off) ne doit dire ou laisser entendre que c'est une IA ou une voix de synthèse.
   Par défaut : modèle Piper « fr-gilles-low » (voix d'homme ; données d'entraînement sous licence CC0,
   aucune mention obligatoire), baissé d'un ton ("voix_grave": 0.93 = hauteur × 0.93, 1 = sans
-  changement), débit soutenu ("voix_vitesse": 0.65 ; plus petit = plus rapide), intonation plus vivante.
+  changement), débit soutenu ("voix_vitesse": 0.65 ; plus petit = plus rapide ; une valeur plus lente est
+  ramenée à 0.65), intonation plus vivante. Pas de mention « voix de synthèse » dans la légende.
   "voix_modele" permet de choisir un autre modèle Piper de la release v0.0.2 (ex. "fr-siwis-medium",
   voix de femme, CC BY 4.0 : à éviter, Elouan veut une voix d'homme).
 "musique" : "auto" (défaut) = musique originale générée par outil/musique.py (libre de droits ;
@@ -213,7 +214,9 @@ def main():
     os.makedirs(out, exist_ok=True)
     prefix = spec.get("prefix", "reel")
     scenes = spec["slides"]
-    vitesse = float(spec.get("voix_vitesse", VOIX_VITESSE))
+    # Jamais plus lent que VOIX_VITESSE (consigne d'Elouan du 03/12 : plus de rythme) ; une ancienne
+    # valeur plus lente dans la spec (ex. 0.9) est ramenée à VOIX_VITESSE.
+    vitesse = min(float(spec.get("voix_vitesse", VOIX_VITESSE)), VOIX_VITESSE)
     modele_voix = spec.get("voix_modele", VOIX)
     grave = float(spec.get("voix_grave", VOIX_GRAVE))
     choix_musique = spec.get("musique") or spec.get("audio") or "auto"
