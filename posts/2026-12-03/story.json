@@ -1,0 +1,9 @@
+{
+ "format": "story",
+ "prefix": "story",
+ "slides": [
+  {"type": "cta", "title": "Quiz prépa\nHYROX.\n[[80 g d'avoine ?]]",
+   "text": "150, 300 ou 450 kcal ? Réponds au sondage. La réponse et 2 autres questions sont dans le reel.",
+   "button": "Voir le reel"}
+ ]
+}

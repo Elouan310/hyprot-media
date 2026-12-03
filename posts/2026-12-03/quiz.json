@@ -1,0 +1,80 @@
+{
+ "format": "reel",
+ "prefix": "quiz",
+ "musique": "auto",
+ "graine": 20261203,
+ "voix_vitesse": 0.9,
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Quiz prépa\nHYROX.\n[[3 questions.]]",
+   "subtitle": "Réponds avant la réponse.",
+   "duree": 2.5,
+   "voix": "Tu prépares une HYROX ? Trois questions. Réponds avant la réponse."
+  },
+  {
+   "type": "slide",
+   "num": "Q1",
+   "title": "80 g de flocons\nd'avoine ?",
+   "text": "150, 300 ou 450 kcal ?",
+   "duree": 3.5,
+   "voix": "Quatre-vingts grammes de flocons d'avoine. Cent cinquante, trois cents, ou quatre cent cinquante kilocalories ?"
+  },
+  {
+   "type": "slide",
+   "num": "R1",
+   "title": "[[295 kcal.]]",
+   "text": "Presque 300. Pour 80 g de flocons d'avoine.",
+   "duree": 2.5,
+   "voix": "Deux cent quatre-vingt-quinze. Presque trois cents."
+  },
+  {
+   "type": "slide",
+   "num": "Q2",
+   "title": "30 g de beurre\nde cacahuète ?",
+   "text": "90, 190 ou 290 kcal ?",
+   "duree": 3.5,
+   "voix": "Trente grammes de beurre de cacahuète. Quatre-vingt-dix, cent quatre-vingt-dix, ou deux cent quatre-vingt-dix ?"
+  },
+  {
+   "type": "slide",
+   "num": "R2",
+   "title": "[[193 kcal.]]",
+   "text": "Pour 30 g. Presque les 2/3 de ton bol d'avoine.",
+   "duree": 2.5,
+   "voix": "Cent quatre-vingt-treize. Presque les deux tiers de ton bol d'avoine."
+  },
+  {
+   "type": "slide",
+   "num": "Q3",
+   "title": "100 g de filet\nde poulet cru ?",
+   "text": "13, 23 ou 33 g de protéines ?",
+   "duree": 3.5,
+   "voix": "Cent grammes de filet de poulet cru. Treize, vingt-trois, ou trente-trois grammes de protéines ?"
+  },
+  {
+   "type": "slide",
+   "num": "R3",
+   "title": "[[23 g.]]",
+   "text": "De protéines, pour 100 g de filet de poulet cru.",
+   "duree": 2.5,
+   "voix": "Vingt-trois grammes."
+  },
+  {
+   "type": "slide",
+   "num": "3/3",
+   "title": "Et à chaque\nrepas ?\n[[Déjà pesé.]]",
+   "text": "Tes produits frais arrivent pesés au gramme, calculés pour tes besoins. Tu cuisines.",
+   "duree": 3.5,
+   "voix": "Trois sur trois ? Et à chaque repas ? Avec HYPROT, tout arrive déjà pesé au gramme, calculé pour tes besoins."
+  },
+  {
+   "type": "cta",
+   "title": "Tu prépares\nune HYROX ?\n[[Commente]]\n[[TESTEUR.]]",
+   "text": "On cherche des testeurs. On t'écrit en message privé.",
+   "button": "Commente TESTEUR",
+   "duree": 3.5,
+   "voix": "Tu prépares une HYROX ? On cherche des testeurs. Commente TESTEUR."
+  }
+ ]
+}

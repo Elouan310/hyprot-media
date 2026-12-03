@@ -1,0 +1,3 @@
+Musique : musique originale générée (outil/musique.py, graine 20261203)
+Voix off : 9 scène(s) sur 9 (voix de synthèse Piper « siwis », CC BY 4.0)
+Son des clips gardé : 0 scène(s)

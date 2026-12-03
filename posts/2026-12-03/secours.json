@@ -1,0 +1,9 @@
+{
+ "format": "post",
+ "prefix": "secours",
+ "slides": [
+  {"type": "cta", "title": "Quiz prépa\nHYROX.\n[[3 questions.]]",
+   "text": "80 g de flocons d'avoine : 295 kcal. 30 g de beurre de cacahuète : 193 kcal. 100 g de filet de poulet cru : 23 g de protéines. Tu avais 3 sur 3 ?",
+   "button": "Commente TESTEUR"}
+ ]
+}

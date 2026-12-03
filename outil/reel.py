@@ -146,8 +146,8 @@ def charge_voix():
 
 def synthese(texte, vitesse):
     """Voix off d'une scène : tableau mono à 48 kHz."""
+    v = charge_voix()  # installe piper-tts au premier usage, avant l'import ci-dessous
     from piper import SynthesisConfig
-    v = charge_voix()
     morceaux = [c for c in v.synthesize(texte_oral(texte), SynthesisConfig(length_scale=vitesse))]
     a = np.concatenate([c.audio_float_array for c in morceaux]).astype(np.float64)
     sr = morceaux[0].sample_rate
