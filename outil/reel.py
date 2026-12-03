@@ -7,7 +7,7 @@ Sortie : <prefix>.mp4, <prefix>-couverture.jpg et <prefix>-scene-NN.jpg (une ima
 JAMAIS DE REEL MUET (consigne de GLENAT Elouan du 01/12) : chaque reel a une musique, et une voix off
 dès qu'il y a quelque chose à expliquer.
 
-spec.json = {"format": "reel", "prefix": "reel", "musique": "auto", "graine": 0, "voix_vitesse": 0.9,
+spec.json = {"format": "reel", "prefix": "reel", "musique": "auto", "graine": 0, "voix_vitesse": 0.65,
              "slides": [ {...}, ... ]}
 Chaque scène prend une durée "duree" en secondes (facultative : calculée d'après le texte affiché ;
 allongée automatiquement si la voix off de la scène est plus longue).
@@ -17,11 +17,16 @@ Types de scène :
           "debut" (secondes, défaut 0), "duree" (défaut : jusqu'à la fin), "title" et "text"
           facultatifs (posés sur un voile noir), "position" : "bas" (défaut) | "haut",
           "son" : true pour garder le son du clip (voix d'Elouan, bruit d'ambiance ; jamais une musique).
-Toute scène peut avoir "voix" : le texte dit par la voix off (voix de synthèse française Piper
-« siwis », licence CC BY 4.0). Écris-le comme on le dit à l'oral, phrases courtes ; chiffres en
-toutes lettres si besoin (« 115 grammes »). HYROX, HYPROT, kcal et « g » après un nombre sont
-prononcés correctement. Quand un reel a une voix off, écris « Voix de synthèse (Piper, voix SIWIS,
-CC BY 4.0). » à la fin de la légende, avant les hashtags.
+Toute scène peut avoir "voix" : le texte dit par la voix off. Écris-le comme on le dit à l'oral,
+phrases courtes et rythmées ; chiffres en toutes lettres si besoin (« 115 grammes »). HYROX, HYPROT,
+kcal et « g » après un nombre sont prononcés correctement.
+VOIX OFF (consignes de GLENAT Elouan du 03/12) : voix d'homme grave, avec du rythme, et rien nulle part
+(légende, visuels, voix off) ne doit dire ou laisser entendre que c'est une IA ou une voix de synthèse.
+  Par défaut : modèle Piper « fr-gilles-low » (voix d'homme ; données d'entraînement sous licence CC0,
+  aucune mention obligatoire), baissé d'un ton ("voix_grave": 0.93 = hauteur × 0.93, 1 = sans
+  changement), débit soutenu ("voix_vitesse": 0.65 ; plus petit = plus rapide), intonation plus vivante.
+  "voix_modele" permet de choisir un autre modèle Piper de la release v0.0.2 (ex. "fr-siwis-medium",
+  voix de femme, CC BY 4.0 : à éviter, Elouan veut une voix d'homme).
 "musique" : "auto" (défaut) = musique originale générée par outil/musique.py (libre de droits ;
             "graine" change le morceau : prends par exemple le numéro du jour) ;
             ou chemin d'un fichier audio libre de droits déposé par Elouan (relatif à la spec).
@@ -46,9 +51,12 @@ import render  # noqa: E402
 import musique  # noqa: E402
 
 SR = musique.SR
-VOIX = "fr-siwis-medium"
-VOIX_URL = "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-fr-siwis-medium.tar.gz"
+VOIX = "fr-gilles-low"  # voix d'homme (données CC0), consigne d'Elouan du 03/12
+VOIX_URL = "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-{}.tar.gz"
 VOIX_DIR = os.path.expanduser("~/.cache/hyprot/voix")
+VOIX_GRAVE = 0.93    # hauteur de la voix (× 0.93 = un peu plus grave)
+VOIX_VITESSE = 0.65  # débit (length_scale Piper : plus petit = plus rapide)
+PAUSE_SCENE = 0.3    # silence après la voix avant de passer à la scène suivante (s)
 
 W, H, FPS = 1080, 1920, 30
 ENC_V = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
@@ -123,35 +131,59 @@ def texte_oral(t):
     return t
 
 
-_voix = None
+_voix = {}
 
 
-def charge_voix():
-    global _voix
-    if _voix is None:
+def charge_voix(nom=VOIX):
+    if nom not in _voix:
         import logging
-        logging.disable(logging.WARNING)  # « Missing phoneme » : normal avec ce modèle (nasales)
+        logging.disable(logging.WARNING)  # « Missing phoneme » : normal avec ces modèles (nasales)
         try:
             from piper import PiperVoice
         except ImportError:
             subprocess.run([sys.executable, "-m", "pip", "install", "--break-system-packages", "-q", "piper-tts"], check=True)
             from piper import PiperVoice
-        modele = os.path.join(VOIX_DIR, VOIX, f"{VOIX}.onnx")
+        dossier = os.path.join(VOIX_DIR, nom)
+        modele = os.path.join(dossier, f"{nom}.onnx")
         if not os.path.exists(modele):
-            os.makedirs(os.path.join(VOIX_DIR, VOIX), exist_ok=True)
-            subprocess.run(f"curl -sL {VOIX_URL} | tar xz -C {os.path.join(VOIX_DIR, VOIX)}", shell=True, check=True)
-        _voix = PiperVoice.load(modele)
-    return _voix
+            os.makedirs(dossier, exist_ok=True)
+            subprocess.run(f"curl -sL {VOIX_URL.format(nom)} | tar xz -C {dossier}", shell=True, check=True)
+        _voix[nom] = PiperVoice.load(modele)
+    return _voix[nom]
 
 
-def synthese(texte, vitesse):
-    """Voix off d'une scène : tableau mono à 48 kHz."""
-    v = charge_voix()  # installe piper-tts au premier usage, avant l'import ci-dessous
+def rogne(a, seuil=0.02, marge=0.06, sr=SR):
+    """Retire le silence au début et à la fin d'un morceau de voix (garde une petite marge)."""
+    idx = np.where(np.abs(a) > seuil * (np.abs(a).max() + 1e-9))[0]
+    if not len(idx):
+        return a
+    m = int(marge * sr)
+    return a[max(0, idx[0] - m): idx[-1] + m]
+
+
+def synthese(texte, vitesse=VOIX_VITESSE, nom=VOIX, grave=VOIX_GRAVE):
+    """Voix off d'une scène : tableau mono à 48 kHz.
+    Voix d'homme grave et rythmée : débit soutenu, intonation plus vivante, silences entre les
+    phrases raccourcis, hauteur baissée (rubberband, timbre préservé), graves renforcés, compression."""
+    v = charge_voix(nom)  # installe piper-tts au premier usage, avant l'import ci-dessous
     from piper import SynthesisConfig
-    morceaux = [c for c in v.synthesize(texte_oral(texte), SynthesisConfig(length_scale=vitesse))]
-    a = np.concatenate([c.audio_float_array for c in morceaux]).astype(np.float64)
+    conf = SynthesisConfig(length_scale=vitesse, noise_scale=0.75, noise_w_scale=0.8)
+    morceaux = list(v.synthesize(texte_oral(texte), conf))
     sr = morceaux[0].sample_rate
-    a = resample_poly(a, SR, sr)
+    pause = np.zeros(int(0.12 * sr))  # courte respiration entre deux phrases
+    parts = []
+    for c in morceaux:
+        parts += [rogne(c.audio_float_array.astype(np.float64), sr=sr), pause]
+    a = np.concatenate(parts[:-1])
+    filtres = []
+    if abs(grave - 1) > 1e-3:
+        filtres.append(f"rubberband=pitch={grave}:formant=preserved:pitchq=quality")
+    filtres += ["bass=g=3:f=140", "acompressor=threshold=0.1:ratio=3:attack=5:release=80:makeup=2"]
+    out = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-",
+         "-af", ",".join(filtres), "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"],
+        input=a.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+    a = np.frombuffer(out, dtype=np.float32).astype(np.float64)
     a = a / (np.abs(a).max() + 1e-9) * 0.9
     return a
 
@@ -181,21 +213,23 @@ def main():
     os.makedirs(out, exist_ok=True)
     prefix = spec.get("prefix", "reel")
     scenes = spec["slides"]
-    vitesse = float(spec.get("voix_vitesse", 0.9))
+    vitesse = float(spec.get("voix_vitesse", VOIX_VITESSE))
+    modele_voix = spec.get("voix_modele", VOIX)
+    grave = float(spec.get("voix_grave", VOIX_GRAVE))
     choix_musique = spec.get("musique") or spec.get("audio") or "auto"
     tmp = tempfile.mkdtemp(prefix="reel-")
     segs, durees, voix, clips = [], [], [], []
     try:
         # 1) durées et voix off
         for s in scenes:
-            v = synthese(s["voix"], vitesse) if s.get("voix") else None
+            v = synthese(s["voix"], vitesse, modele_voix, grave) if s.get("voix") else None
             if s.get("type") == "video":
                 src = os.path.join(base, s["video"])
                 d = float(s.get("duree") or (duree_clip(src) - float(s.get("debut", 0))))
             else:
                 d = float(s.get("duree") or duree_auto(s))
             if v is not None:
-                d = max(d, len(v) / SR + 0.45)
+                d = max(d, len(v) / SR + 0.12 + PAUSE_SCENE)
             durees.append(round(d, 2))
             voix.append(v)
         total = sum(durees)
@@ -236,7 +270,7 @@ def main():
         t0 = 0.0
         for d, v in zip(durees, voix):
             if v is not None:
-                i0 = int((t0 + 0.2) * SR)
+                i0 = int((t0 + 0.12) * SR)
                 j = min(n, i0 + len(v))
                 piste_voix[i0:j] += v[: j - i0, None]
                 presence[i0:j] = 1
@@ -274,7 +308,8 @@ def main():
         nb_voix = sum(v is not None for v in voix)
         resume = (f"Musique : {source}\n"
                   f"Voix off : {nb_voix} scène(s) sur {len(scenes)}"
-                  + (f" (voix de synthèse Piper « siwis », CC BY 4.0)" if nb_voix else "") + "\n"
+                  + (f" (voix d'homme grave : modèle {modele_voix}, hauteur × {grave}, débit {vitesse})"
+                     if nb_voix else "") + "\n"
                   f"Son des clips gardé : {len(clips)} scène(s)\n")
         with open(os.path.join(out, f"{prefix}-son.txt"), "w", encoding="utf-8") as f:
             f.write(resume)

@@ -3,7 +3,7 @@
  "prefix": "reel",
  "musique": "auto",
  "graine": 1,
- "voix_vitesse": 0.9,
+ "voix_vitesse": 0.65,
  "slides": [
   {"type": "cover", "title": "Tu prépares\nune HYROX ?\n[[Fais le test.]]", "voix": "Tu prépares une HYROX ? Fais le test. Quatre cases."},
   {"type": "slide", "num": "01", "title": "Ta prépa HYROX\npasse [[avant tout.]]", "voix": "Un. Ta prépa passe avant tout."},
