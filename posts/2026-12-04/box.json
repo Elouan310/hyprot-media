@@ -1,0 +1,39 @@
+{
+ "format": "post",
+ "prefix": "box",
+ "slides": [
+  {
+   "type": "compare",
+   "kicker": "Prépa HYROX. Tout est déjà pesé.",
+   "title": "Pas de plats\n[[tout prêts.]]",
+   "colonnes": [
+    {
+     "titre": "Dans ta box",
+     "couleur": "vert",
+     "items": [
+      "Poulet 135 g",
+      "Riz basmati 115 g",
+      "Brocolis 200 g",
+      "Huile d'olive 10 g",
+      "+ ta recette"
+     ]
+    },
+    {
+     "titre": "Pas dans ta box",
+     "couleur": "rouge",
+     "barre": true,
+     "items": [
+      "Plats tout prêts",
+      "Balance",
+      "Calculs"
+     ]
+    }
+   ],
+   "note": "Exemple de déjeuner, poids crus : 706 kcal, 45,6 g de protéines (table Ciqual de l'Anses). Les quantités sont calculées pour tes besoins.",
+   "bas": "On livre. [[Tu cuisines.]]",
+   "button": "Commente TESTEUR",
+   "taille": 116,
+   "taille_bas": 80
+  }
+ ]
+}

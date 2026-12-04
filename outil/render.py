@@ -11,6 +11,11 @@ Types de slide :
           "position" : "bas" (défaut) | "haut" (place du texte).
           La photo remplit tout le visuel ; un voile noir garde le texte lisible.
           Les données EXIF (dont la position GPS) ne sont pas recopiées dans le JPG final.
+  compare : comparatif en colonnes côte à côte. "kicker" (petite ligne verte, facultative),
+          "title", "colonnes" : [{"titre": "...", "couleur": "vert"|"rouge"|"gris",
+          "items": ["...", ...], "barre": true pour barrer les éléments}, ...] (2 colonnes),
+          "note" (petit texte gris, facultatif), "bas" (phrase en Anton, facultative,
+          [[ ]] permis), "button" (facultatif), "taille" / "taille_bas" (corps des titres).
 Dans title, entourer un mot de [[ ]] pour le passer en vert fluo, de {{ }} pour le rouge.
 """
 import json
@@ -245,7 +250,50 @@ def content(d, s, top, W, H, idx, max_w=None):
             y = draw_title(d, s["title"], y, max_w, 150, 520 if big else 400)
         if s.get("text"):
             y = draw_text(d, s["text"], y + 40, max_w - 20, 44, BLANC, INTER6)
+    elif kind == "compare":
+        if s.get("kicker"):
+            d.text((M, y), s["kicker"].upper(), font=font(INTER8, 30), fill=VERT)
+            y += 62
+        y = draw_title(d, s["title"], y, max_w, s.get("taille", 130), 420 if big else 300)
+        y = colonnes(d, s["colonnes"], y + 72, max_w)
+        if s.get("note"):
+            y = draw_text(d, s["note"], y + 26, max_w, 28, GRIS, INTER4)
+        if s.get("bas"):
+            y = draw_title(d, s["bas"], y + 34, max_w, s.get("taille_bas", 84), 200)
+        if s.get("button"):
+            y = button(d, s["button"], y + 40, W)
     return y
+
+
+COULEURS = {"vert": VERT, "rouge": ROUGE, "gris": GRIS, "blanc": BLANC}
+
+
+def colonnes(d, cols, top, max_w, gap=48):
+    """Colonnes côte à côte (type « compare ») : titre coloré, filet, puis une ligne
+    par élément. "barre": true = éléments en gris barrés de la couleur de la colonne."""
+    n = len(cols)
+    cw = (max_w - gap * (n - 1)) / n
+    fh, fi = font(INTER8, 32), font(INTER6, 40)
+    xb = fi.getbbox("x")
+    mid = (xb[1] + xb[3]) / 2  # milieu des minuscules, pour la barre
+    bas = top
+    for i, c in enumerate(cols):
+        x = M + i * (cw + gap)
+        coul = COULEURS.get(c.get("couleur", "vert"), VERT)
+        d.text((x, top), c["titre"].upper(), font=fh, fill=coul)
+        y = top + 52
+        d.rectangle([x, y, x + cw, y + 3], fill=coul)
+        y += 30
+        for it in c["items"]:
+            for line in wrap_text(d, it, fi, cw):
+                d.text((x, y), line, font=fi, fill=GRIS if c.get("barre") else BLANC)
+                if c.get("barre"):
+                    lw = d.textlength(line, font=fi)
+                    d.rectangle([x - 4, y + mid - 1, x + lw + 4, y + mid + 2], fill=coul)
+                y += 50
+            y += 4
+        bas = max(bas, y)
+    return bas
 
 
 def photo_fond(path, W, H, cadrage="centre"):

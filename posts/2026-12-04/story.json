@@ -1,0 +1,9 @@
+{
+ "format": "story",
+ "prefix": "story",
+ "slides": [
+  {"type": "cta", "title": "Dans la box\nHYPROT :\n[[plats]]\n[[tout prêts ?]]",
+   "text": "Ou tes aliments frais, déjà pesés au gramme, avec tes recettes ? Réponds au quiz.",
+   "button": "Voir le post"}
+ ]
+}
