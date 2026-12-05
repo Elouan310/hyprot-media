@@ -8,7 +8,7 @@
   {
    "type": "cover",
    "title": "Vrai\nou faux ?\n[[Spécial HYROX.]]",
-   "subtitle": "3 idées reçues sur HYPROT.",
+   "subtitle": "3 questions sur HYPROT.",
    "duree": 2.2,
    "voix": "Vrai ou faux ? Spécial prépa HYROX."
   },
@@ -47,26 +47,26 @@
   {
    "type": "slide",
    "num": "3/3",
-   "title": "On cherche\ndes testeurs\nHYROX ?",
+   "title": "7 repas\nde prépa HYROX\nà 38 € ?",
    "text": "Vrai ou faux ?",
    "duree": 2.0,
-   "voix": "Trois : on cherche des testeurs HYROX ?"
+   "voix": "Trois : sept repas de prépa HYROX, à trente-huit euros ?"
   },
   {
    "type": "slide",
    "num": "Réponse 3/3",
-   "title": "[[VRAI.]]\nTu prépares\nune HYROX ?",
-   "text": "Tu cuisines toi-même. Tu nous dis ce qui bloque. Cash.",
+   "title": "[[VRAI.]]\nOffre de\nlancement.",
+   "text": "7 repas à cuisiner : tes aliments pesés et tes recettes. 38 €, dont 8 € de livraison.",
    "duree": 2.8,
-   "voix": "Vrai ! Tu prépares une HYROX ? Tu cuisines toi-même ? Dis-nous ce qui bloque."
+   "voix": "Vrai ! C'est l'offre de lancement. Sept repas à cuisiner. Trente-huit euros, dont huit euros de livraison."
   },
   {
    "type": "cta",
-   "title": "[[Commente]]\n[[TESTEUR.]]",
-   "text": "On cherche des testeurs HYROX. On t'écrit en message privé.",
-   "button": "Commente TESTEUR",
+   "title": "[[Commente]]\n[[LANCEMENT.]]",
+   "text": "Offre de lancement : 38 €, dont 8 € de livraison. On t'écrit en message privé.",
+   "button": "Commente LANCEMENT",
    "duree": 2.8,
-   "voix": "Commente TESTEUR. On t'écrit en message privé."
+   "voix": "Commente LANCEMENT. On t'écrit en message privé."
   }
  ]
 }

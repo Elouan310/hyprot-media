@@ -125,7 +125,8 @@ def a_du_son(path):
 
 PRONONCE = [
     (r"\bHYROX\b", "Haïrox"), (r"\bhyrox\b", "haïrox"), (r"\bHYPROT\b", "Haïprot"),
-    (r"\bTESTEUR\b", "testeur"), (r"\bkcal\b", "kilocalories"),
+    (r"\bTESTEUR\b", "testeur"), (r"\bLANCEMENT\b", "lancement"), (r"\bOFFRE\b", "offre"),
+    (r"(\d)\s?€", r"\1 euros"), (r"\bkcal\b", "kilocalories"),
     (r"(\d)\s?g\b", r"\1 grammes"), (r"(\d)\s?kg\b", r"\1 kilos"), (r"(\d)\s?km\b", r"\1 kilomètres"),
 ]
 
