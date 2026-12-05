@@ -1,0 +1,72 @@
+{
+ "format": "reel",
+ "prefix": "vraifaux",
+ "musique": "auto",
+ "graine": 20261205,
+ "voix_vitesse": 0.65,
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Vrai\nou faux ?\n[[Spécial HYROX.]]",
+   "subtitle": "3 idées reçues sur HYPROT.",
+   "duree": 2.2,
+   "voix": "Vrai ou faux ? Spécial prépa HYROX."
+  },
+  {
+   "type": "slide",
+   "num": "1/3",
+   "title": "HYPROT,\nc'est des plats\ntout prêts ?",
+   "text": "Vrai ou faux ?",
+   "duree": 2.0,
+   "voix": "Un : HYPROT, c'est des plats tout prêts ?"
+  },
+  {
+   "type": "slide",
+   "num": "Réponse 1/3",
+   "title": "{{FAUX.}}\n[[Tes aliments.]]\n[[Tes recettes.]]",
+   "text": "Pas de plats tout prêts. On livre tes aliments frais et tes recettes. Tu cuisines.",
+   "duree": 3.0,
+   "voix": "Faux ! Pas de plats tout prêts. On livre tes aliments et tes recettes. Tu cuisines."
+  },
+  {
+   "type": "slide",
+   "num": "2/3",
+   "title": "Tu dois encore\npeser ton riz ?",
+   "text": "Vrai ou faux ?",
+   "duree": 2.0,
+   "voix": "Deux : tu dois encore peser ton riz ?"
+  },
+  {
+   "type": "slide",
+   "num": "Réponse 2/3",
+   "title": "{{FAUX.}}\nTout est\n[[déjà pesé.]]",
+   "text": "Exemple : riz basmati cru, 115 g, 404 kcal. Calculé pour tes besoins. Zéro balance.",
+   "duree": 3.0,
+   "voix": "Faux ! Tout est déjà pesé. Cent quinze grammes de riz, pesés pour toi. Zéro balance."
+  },
+  {
+   "type": "slide",
+   "num": "3/3",
+   "title": "On cherche\ndes testeurs\nHYROX ?",
+   "text": "Vrai ou faux ?",
+   "duree": 2.0,
+   "voix": "Trois : on cherche des testeurs HYROX ?"
+  },
+  {
+   "type": "slide",
+   "num": "Réponse 3/3",
+   "title": "[[VRAI.]]\nTu prépares\nune HYROX ?",
+   "text": "Tu cuisines toi-même. Tu nous dis ce qui bloque. Cash.",
+   "duree": 2.8,
+   "voix": "Vrai ! Tu prépares une HYROX ? Tu cuisines toi-même ? Dis-nous ce qui bloque."
+  },
+  {
+   "type": "cta",
+   "title": "[[Commente]]\n[[TESTEUR.]]",
+   "text": "On cherche des testeurs HYROX. On t'écrit en message privé.",
+   "button": "Commente TESTEUR",
+   "duree": 2.8,
+   "voix": "Commente TESTEUR. On t'écrit en message privé."
+  }
+ ]
+}

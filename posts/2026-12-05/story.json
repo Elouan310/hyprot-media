@@ -1,0 +1,12 @@
+{
+ "format": "story",
+ "prefix": "story",
+ "slides": [
+  {
+   "type": "cta",
+   "title": "HYPROT,\nc'est des plats\n[[tout prêts ?]]",
+   "text": "Vrai ou faux ? Réponds au quiz. La réponse est dans le reel.",
+   "button": "Voir le reel"
+  }
+ ]
+}

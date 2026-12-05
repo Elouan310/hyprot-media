@@ -1,0 +1,12 @@
+{
+ "format": "post",
+ "prefix": "secours",
+ "slides": [
+  {
+   "type": "cta",
+   "title": "Vrai ou faux ?\nDes plats\ntout prêts ?\n{{FAUX.}}",
+   "text": "On livre tes aliments frais, déjà pesés au gramme, et tes recettes. Tu cuisines. Tu prépares une HYROX ? On cherche des testeurs.",
+   "button": "Commente TESTEUR"
+  }
+ ]
+}

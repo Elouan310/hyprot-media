@@ -20,6 +20,10 @@ Types de scène :
 Toute scène peut avoir "voix" : le texte dit par la voix off. Écris-le comme on le dit à l'oral,
 phrases courtes et rythmées ; chiffres en toutes lettres si besoin (« 115 grammes »). HYROX, HYPROT,
 kcal et « g » après un nombre sont prononcés correctement.
+Contrôle automatique de la voix (depuis le 05/12) : une phrase d'un seul mot (« Deux. », « Faux ! ») est
+collée à la suivante, et une phrase anormalement longue (bredouillage, long silence) est refaite jusqu'à
+4 fois ; si elle le reste, un message « ATTENTION voix off » s'affiche : reformule cette phrase
+(ex. « ce qui coince » sortait mal, « ce qui bloque » passe).
 VOIX OFF (consignes de GLENAT Elouan du 03/12) : voix d'homme grave, avec du rythme, et rien nulle part
 (légende, visuels, voix off) ne doit dire ou laisser entendre que c'est une IA ou une voix de synthèse.
   Par défaut : modèle Piper « fr-gilles-low » (voix d'homme ; données d'entraînement sous licence CC0,
@@ -162,19 +166,67 @@ def rogne(a, seuil=0.02, marge=0.06, sr=SR):
     return a[max(0, idx[0] - m): idx[-1] + m]
 
 
+def phrases(texte):
+    """Découpe le texte en phrases. Une phrase d'un seul mot (« Deux. », « Faux. », « Vrai ! ») est
+    collée à la suivante avec une virgule (ou à la précédente si elle est en dernier) : seule, Piper la
+    prononce souvent mal (bredouillage ou silence de plusieurs secondes, constaté le 05/12)."""
+    ps = [p for p in re.split(r"(?<=[.!?…])\s+", texte.strip()) if p]
+    out, retenue = [], ""
+    for p in ps:
+        if retenue:
+            if len(p) > 1 and p[0].isupper() and p[1].islower():
+                p = p[0].lower() + p[1:]
+            p, retenue = f"{retenue}, {p}", ""
+        if len(re.findall(r"\w+", p)) <= 1:
+            retenue = p.rstrip(".!?… ")
+            continue
+        out.append(p)
+    if retenue:
+        if out:
+            out[-1] = f"{out[-1].rstrip('.!?… ')}, {retenue}."
+        else:
+            out.append(f"{retenue}.")
+    return out
+
+
+def dit_phrase(v, phrase, vitesse):
+    """Une phrase, avec contrôle de durée : si le résultat est anormalement long pour le texte
+    (bredouillage, long silence au milieu), on recommence avec moins d'aléa (4 essais au plus) et on
+    garde le plus court. Renvoie (audio, fréquence d'échantillonnage, durée normale ou non)."""
+    from piper import SynthesisConfig
+    longueur = len(re.sub(r"\d", "xxxx", phrase))  # un chiffre se dit en plusieurs lettres
+    limite = 0.085 * longueur + 0.5  # secondes ; une phrase normale reste nettement en dessous
+    meilleur, sr = None, None
+    for bruit, bruit_w in ((0.75, 0.8), (0.6, 0.6), (0.5, 0.4), (0.4, 0.3)):
+        conf = SynthesisConfig(length_scale=vitesse, noise_scale=bruit, noise_w_scale=bruit_w)
+        morceaux = list(v.synthesize(phrase, conf))
+        sr = morceaux[0].sample_rate
+        pause = np.zeros(int(0.12 * sr))
+        parts = []
+        for c in morceaux:
+            parts += [rogne(c.audio_float_array.astype(np.float64), sr=sr), pause]
+        a = np.concatenate(parts[:-1])
+        if meilleur is None or len(a) < len(meilleur):
+            meilleur = a
+        if len(a) / sr <= limite:
+            return a, sr, True
+    return meilleur, sr, len(meilleur) / sr <= limite
+
+
 def synthese(texte, vitesse=VOIX_VITESSE, nom=VOIX, grave=VOIX_GRAVE):
     """Voix off d'une scène : tableau mono à 48 kHz.
     Voix d'homme grave et rythmée : débit soutenu, intonation plus vivante, silences entre les
-    phrases raccourcis, hauteur baissée (rubberband, timbre préservé), graves renforcés, compression."""
-    v = charge_voix(nom)  # installe piper-tts au premier usage, avant l'import ci-dessous
-    from piper import SynthesisConfig
-    conf = SynthesisConfig(length_scale=vitesse, noise_scale=0.75, noise_w_scale=0.8)
-    morceaux = list(v.synthesize(texte_oral(texte), conf))
-    sr = morceaux[0].sample_rate
-    pause = np.zeros(int(0.12 * sr))  # courte respiration entre deux phrases
+    phrases raccourcis, hauteur baissée (rubberband, timbre préservé), graves renforcés, compression.
+    Chaque phrase est contrôlée (voir dit_phrase) : plus de bredouillage sur les phrases courtes."""
+    v = charge_voix(nom)  # installe piper-tts au premier usage
+    sr = None
     parts = []
-    for c in morceaux:
-        parts += [rogne(c.audio_float_array.astype(np.float64), sr=sr), pause]
+    for p in phrases(texte_oral(texte)):
+        a, sr, ok = dit_phrase(v, p, vitesse)
+        if not ok:
+            print(f"ATTENTION voix off : « {p} » reste anormalement longue ({len(a) / sr:.1f} s), "
+                  "écoute-la ou reformule-la", file=sys.stderr)
+        parts += [a, np.zeros(int(0.12 * sr))]  # courte respiration entre deux phrases
     a = np.concatenate(parts[:-1])
     filtres = []
     if abs(grave - 1) > 1e-3:

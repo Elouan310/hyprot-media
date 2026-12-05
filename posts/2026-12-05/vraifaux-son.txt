@@ -1,0 +1,3 @@
+Musique : musique originale générée (outil/musique.py, graine 20261205)
+Voix off : 8 scène(s) sur 8 (voix d'homme grave : modèle fr-gilles-low, hauteur × 0.93, débit 0.65)
+Son des clips gardé : 0 scène(s)
