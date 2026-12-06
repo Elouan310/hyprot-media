@@ -1,0 +1,12 @@
+{
+ "format": "story",
+ "prefix": "story",
+ "slides": [
+  {
+   "type": "cta",
+   "title": "Poulet, riz,\nbrocolis, huile.\n[[Combien de kcal ?]]",
+   "text": "Poulet 135 g. Riz basmati 115 g. Brocolis 200 g. Huile d'olive 10 g. Réponds au quiz. La réponse est dans le post.",
+   "button": "Voir le post"
+  }
+ ]
+}

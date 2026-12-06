@@ -1,0 +1,47 @@
+{
+ "format": "post",
+ "prefix": "journee",
+ "slides": [
+  {
+   "type": "cover",
+   "title": "Une journée\nde prépa HYROX.\n[[0 balance.]]",
+   "subtitle": "Séance le soir. 3 repas autour. Pas un plat tout prêt. Swipe."
+  },
+  {
+   "type": "slide",
+   "num": "07:30",
+   "title": "Petit-déj.\n[[497 kcal.]]",
+   "text": "80 g de flocons d'avoine. 200 g de fromage blanc 0 %. 120 g de banane. 24 g de protéines. Pesé au gramme. Pas à l'œil."
+  },
+  {
+   "type": "slide",
+   "num": "12:30",
+   "title": "Déjeuner.\n[[706 kcal.]]",
+   "text": "135 g de poulet. 115 g de riz basmati. 200 g de brocolis. 10 g d'huile d'olive. Poids crus. 45,6 g de protéines."
+  },
+  {
+   "type": "slide",
+   "num": "19:00",
+   "title": "Séance\n[[HYROX.]]",
+   "text": "Course. Stations. Ta tête est à la séance. Pas à ta balance."
+  },
+  {
+   "type": "slide",
+   "num": "20:30",
+   "title": "Dîner.\n[[627 kcal.]]",
+   "text": "130 g de steak haché 5 %. 90 g de pâtes complètes. 150 g de poivron rouge. 10 g d'huile d'olive. Poids crus. 41 g de protéines."
+  },
+  {
+   "type": "slide",
+   "num": "Ta box",
+   "title": "Pas de plats\ntout prêts.\n[[Tout est]]\n[[déjà pesé.]]",
+   "text": "On livre tes aliments frais et tes recettes. Pesés au gramme, calculés pour tes besoins. Tu cuisines. Ces repas sont un exemple : tes grammes sont les tiens."
+  },
+  {
+   "type": "cta",
+   "title": "Offre de\nlancement.\n[[7 repas. 38 €.]]",
+   "text": "Tes aliments déjà pesés et tes recettes. 38 €, dont 8 € de livraison. On t'écrit en message privé.",
+   "button": "Commente LANCEMENT"
+  }
+ ]
+}
