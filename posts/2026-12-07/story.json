@@ -1,0 +1,12 @@
+{
+ "format": "story",
+ "prefix": "story",
+ "slides": [
+  {
+   "type": "cta",
+   "title": "Steak haché,\npâtes, poivron.\n[[Combien de kcal ?]]",
+   "text": "Steak haché 5 % 130 g. Pâtes complètes 90 g. Poivron rouge 150 g. Huile d'olive 10 g. Poids crus. Réponds au quiz. La réponse est dans le post.",
+   "button": "Voir le post"
+  }
+ ]
+}
