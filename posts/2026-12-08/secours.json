@@ -1,0 +1,12 @@
+{
+ "format": "post",
+ "prefix": "secours",
+ "slides": [
+  {
+   "type": "cta",
+   "title": "Tu prépares\nune [[HYROX ?]]\nOn cherche des\n[[testeurs.]]",
+   "text": "Pas de plats tout prêts : on livre tes aliments frais, déjà pesés au gramme, et tes recettes. Tu cuisines.",
+   "button": "Commente TESTEUR"
+  }
+ ]
+}

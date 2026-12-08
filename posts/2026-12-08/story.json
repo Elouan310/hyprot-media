@@ -1,0 +1,12 @@
+{
+ "format": "story",
+ "prefix": "story",
+ "slides": [
+  {
+   "type": "cta",
+   "title": "Tu prépares\nune [[HYROX ?]]\nOn cherche des\n[[testeurs.]]",
+   "text": "Pas de plats tout prêts : tes aliments frais déjà pesés au gramme et tes recettes. Tu cuisines. Commente TESTEUR sous le reel.",
+   "button": "Voir le reel"
+  }
+ ]
+}
